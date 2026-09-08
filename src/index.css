@@ -36,3 +36,17 @@
     @apply outline-none ring-2 ring-blue-500 ring-offset-2;
   }
 }
+
+@layer utilities {
+  /* Fixed-height panel scrolling is useful only when the viewport is both wide and tall. */
+  @media (min-width: 1024px) and (min-height: 920px) {
+    .tall-desktop-flex-1 {
+      flex: 1 1 0%;
+      min-height: 0;
+    }
+
+    .tall-desktop-h-full { height: 100%; }
+    .tall-desktop-overflow-hidden { overflow: hidden; }
+    .tall-desktop-overflow-y-auto { overflow-y: auto; }
+  }
+}

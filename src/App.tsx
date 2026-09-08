@@ -375,7 +375,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col max-w-6xl w-full mx-auto px-3 py-3 sm:px-4 sm:py-4 overflow-y-auto lg:overflow-hidden">
+      <main className="min-h-0 flex-1 flex flex-col max-w-6xl w-full mx-auto px-3 py-3 sm:px-4 sm:py-4 overflow-hidden">
         {/* Tabs */}
         <div className="mb-4 flex-shrink-0 overflow-x-auto pb-1">
           <div className="flex w-max gap-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
@@ -412,6 +412,7 @@ export default function App() {
           </div>
         </div>
 
+        <div className="min-h-0 flex-1 overflow-y-auto tall-desktop-overflow-hidden flex flex-col">
         {activeTab === 'events' && (
           <>
             {uiSettings.showMonthView && (
@@ -422,6 +423,8 @@ export default function App() {
                 onMonthSelect={setSelectedMonth}
                 maxEventsPerMonth={uiSettings.maxEventsPerMonth}
                 dateFormat={uiSettings.dateFormat}
+                showThreeYears={uiSettings.showThreeYearMonthView}
+                onShowThreeYearsChange={showThreeYearMonthView => updateSettings({ ...uiSettings, showThreeYearMonthView })}
               />
             )}
             {uiSettings.showWeekView && (
@@ -480,13 +483,13 @@ export default function App() {
         )}
 
         {activeTab === 'statistics' ? (
-          <div className="overflow-y-auto lg:flex-1">
+          <div className="tall-desktop-flex-1 tall-desktop-overflow-y-auto">
             <StatisticsLab events={events} eventSeries={eventSeries} sessions={sessions} submissions={submissions} dateFormat={uiSettings.dateFormat} showSessionDetails={uiSettings.showSessionPerformance} initialExpandedOutcome={statisticsExpandedOutcome} focusedSubmissionId={focusedSubmissionId} onEditSession={(session, submission, outcome) => handleEditSession(session, { tab: 'statistics', eventId: submission.eventId, submissionId: submission.id, outcome })} />
           </div>
         ) : (
-          <div className={`grid gap-3 ${activeTab === 'events' && !showEventForm ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'} lg:flex-1 lg:overflow-hidden`}>
+          <div className={`grid gap-3 ${activeTab === 'events' && !showEventForm ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'} tall-desktop-flex-1 tall-desktop-overflow-hidden`}>
             {/* Left Panel */}
-            <div className="ui-panel flex flex-col lg:overflow-hidden">
+            <div className="ui-panel flex flex-col tall-desktop-overflow-hidden">
               {activeTab === 'events' ? (
                 <>
                   <div className="flex justify-between items-center mb-4 flex-shrink-0">
@@ -524,7 +527,7 @@ export default function App() {
                       </button>
                     </div>
                   </div>
-                  <div className="overflow-y-auto min-h-[280px] lg:flex-1 lg:min-h-0">
+                  <div className="min-h-[280px] tall-desktop-flex-1 tall-desktop-overflow-y-auto">
                     {showEventForm ? (
                       <EventForm
                         event={editingEvent || undefined}
@@ -589,7 +592,7 @@ export default function App() {
                       + New Session
                     </button>
                   </div>
-                  <div className="overflow-y-auto min-h-[280px] lg:flex-1 lg:min-h-0">
+                  <div className="min-h-[280px] tall-desktop-flex-1 tall-desktop-overflow-y-auto">
                     {showSessionForm ? (
                       <SessionForm
                         session={editingSession || undefined}
@@ -617,7 +620,7 @@ export default function App() {
 
             {/* Right Panel - Submissions for selected event (only show on events tab when not editing) */}
             {activeTab === 'events' && !showEventForm && (
-              <div className="ui-panel flex flex-col lg:overflow-hidden">
+              <div className="ui-panel flex flex-col tall-desktop-overflow-hidden">
                 <div className="flex justify-between items-center mb-4 flex-shrink-0">
                   <h2 className="text-lg font-semibold">
                     {selectedEvent
@@ -633,7 +636,7 @@ export default function App() {
                     </button>
                   )}
                 </div>
-                <div className="overflow-y-auto min-h-[280px] lg:flex-1 lg:min-h-0">
+                <div className="min-h-[280px] tall-desktop-flex-1 tall-desktop-overflow-y-auto">
                   {selectedEvent ? (
                     showSessionPicker ? (
                       <SessionPicker
@@ -664,6 +667,7 @@ export default function App() {
             )}
           </div>
         )}
+        </div>
       </main>
 
       {showImportModal && (

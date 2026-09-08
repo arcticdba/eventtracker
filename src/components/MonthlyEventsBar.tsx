@@ -14,6 +14,8 @@ interface Props {
   onMonthSelect: (month: CalendarSelection | null) => void
   maxEventsPerMonth: number
   dateFormat: DateFormat
+  showThreeYears: boolean
+  onShowThreeYearsChange: (showThreeYears: boolean) => void
 }
 
 function getEventDotColor(event: Event, submissions: Submission[], isPast: boolean): string {
@@ -21,21 +23,17 @@ function getEventDotColor(event: Event, submissions: Submission[], isPast: boole
   return `${eventDotStyles[state]} ${isPast ? 'opacity-60' : ''}`
 }
 
-export function MonthlyEventsBar({ events, submissions, selectedMonth, onMonthSelect, maxEventsPerMonth, dateFormat }: Props) {
+export function MonthlyEventsBar({ events, submissions, selectedMonth, onMonthSelect, maxEventsPerMonth, dateFormat, showThreeYears, onShowThreeYearsChange }: Props) {
   const [hoveredCell, setHoveredCell] = useState<string | null>(null)
   const [hoveredRect, setHoveredRect] = useState<DOMRect | null>(null)
   const now = new Date()
   const currentYear = now.getFullYear()
   const currentMonth = now.getMonth()
 
-  const visibleYears = useMemo(() => {
-    const years = new Set([currentYear - 1, currentYear, currentYear + 1])
-    events.forEach(event => {
-      const year = parseDateOnly(event.dateStart).getFullYear()
-      if (year > currentYear) years.add(year)
-    })
-    return [...years].sort((a, b) => a - b)
-  }, [events, currentYear])
+  const visibleYears = useMemo(
+    () => showThreeYears ? [currentYear - 1, currentYear, currentYear + 1] : [currentYear],
+    [currentYear, showThreeYears]
+  )
 
   const overlapCells = useMemo(() => {
     const cells = new Set<string>()
@@ -58,10 +56,19 @@ export function MonthlyEventsBar({ events, submissions, selectedMonth, onMonthSe
 
   return (
     <div className="ui-card mb-4 flex-shrink-0 px-4 py-3">
-      <div className="flex items-center gap-2 mb-2">
+      <button
+        type="button"
+        onClick={() => onShowThreeYearsChange(!showThreeYears)}
+        aria-expanded={showThreeYears}
+        className="mb-2 flex items-center gap-2 rounded text-left hover:text-blue-700"
+        title={showThreeYears ? 'Show current year only' : 'Show previous, current, and next year'}
+      >
         <h3 className="text-sm font-medium text-gray-700">Monthly View</h3>
-        <span className="text-xs text-gray-500">{visibleYears[0]}–{visibleYears[visibleYears.length - 1]}</span>
-      </div>
+        <span className="text-xs text-gray-500">
+          {showThreeYears ? `${visibleYears[0]}–${visibleYears[visibleYears.length - 1]}` : currentYear}
+        </span>
+        <span className="text-xs text-gray-400" aria-hidden="true">{showThreeYears ? '▲' : '▼'}</span>
+      </button>
 
       <div className="overflow-x-auto">
         <div className="min-w-[560px] space-y-2">

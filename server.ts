@@ -60,6 +60,7 @@ function saveData(data: Data): void {
 
 const defaultSettings: Settings = {
   showMonthView: true,
+  showThreeYearMonthView: true,
   showWeekView: true,
   showMvpFeatures: true,
   showSessionPerformance: true,
@@ -96,6 +97,7 @@ app.get('/api/settings', (_req, res) => {
 app.put('/api/settings', (req, res) => {
   const settings: Settings = {
     showMonthView: req.body.showMonthView ?? true,
+    showThreeYearMonthView: req.body.showThreeYearMonthView ?? true,
     showWeekView: req.body.showWeekView ?? true,
     showMvpFeatures: req.body.showMvpFeatures ?? true,
     showSessionPerformance: req.body.showSessionPerformance ?? true,

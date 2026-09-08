@@ -82,6 +82,7 @@ export type DateFormat = 'YYYY-MM-DD' | 'MM/DD/YYYY' | 'DD/MM/YYYY' | 'DD.MM.YYY
 
 export interface UISettings {
   showMonthView: boolean
+  showThreeYearMonthView: boolean
   showWeekView: boolean
   showMvpFeatures: boolean
   showSessionPerformance: boolean
@@ -92,6 +93,7 @@ export interface UISettings {
 
 export const DEFAULT_UI_SETTINGS: UISettings = {
   showMonthView: true,
+  showThreeYearMonthView: true,
   showWeekView: true,
   showMvpFeatures: true,
   showSessionPerformance: true,

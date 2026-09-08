@@ -426,7 +426,7 @@ export function EventList({ events, search, onSearchChange, submissions, session
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col tall-desktop-h-full">
       <div className="pb-3 flex-shrink-0 bg-white px-1">
         <div className="relative mb-3">
           <svg className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -551,7 +551,7 @@ export function EventList({ events, search, onSearchChange, submissions, session
         ref={listRef}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="flex-1 overflow-y-auto space-y-3 outline-none p-1"
+        className="space-y-3 outline-none p-1 tall-desktop-flex-1 tall-desktop-overflow-y-auto"
       >
         {events.length === 0 ? (
           <p className="text-gray-500 text-sm">No events yet. Create one to get started.</p>
