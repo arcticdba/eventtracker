@@ -84,6 +84,7 @@ export interface UISettings {
   showMonthView: boolean
   showThreeYearMonthView: boolean
   showWeekView: boolean
+  showThreeYearWeekView: boolean
   showMvpFeatures: boolean
   showSessionPerformance: boolean
   maxEventsPerMonth: number
@@ -95,6 +96,7 @@ export const DEFAULT_UI_SETTINGS: UISettings = {
   showMonthView: true,
   showThreeYearMonthView: true,
   showWeekView: true,
+  showThreeYearWeekView: true,
   showMvpFeatures: true,
   showSessionPerformance: true,
   maxEventsPerMonth: 0,

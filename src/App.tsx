@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 import { Event, Session, Submission, SubmissionState, EventState, CalendarSelection } from './types'
 import * as api from './api'
 import { EventList } from './components/EventList'
@@ -58,6 +58,14 @@ export default function App() {
 
   // Event list counts for header display
   const [eventListCounts, setEventListCounts] = useState<{ filtered: number; total: number }>({ filtered: 0, total: 0 })
+
+  const handleFilteredCountChange = useCallback((filtered: number, total: number) => {
+    setEventListCounts(current =>
+      current.filtered === filtered && current.total === total
+        ? current
+        : { filtered, total }
+    )
+  }, [])
 
   // Settings
   const [showSettings, setShowSettings] = useState(false)
@@ -435,6 +443,8 @@ export default function App() {
                 selectedMonth={selectedMonth}
                 onMonthSelect={setSelectedMonth}
                 dateFormat={uiSettings.dateFormat}
+                showThreeYears={uiSettings.showThreeYearWeekView}
+                onShowThreeYearsChange={showThreeYearWeekView => updateSettings({ ...uiSettings, showThreeYearWeekView })}
               />
             )}
             {cfcClosingSoon.length > 0 && (
@@ -575,7 +585,7 @@ export default function App() {
                         onCfsOpenChange={setEventCfsOpen}
                         equipmentNeeded={eventEquipmentNeeded}
                         onEquipmentNeededChange={setEventEquipmentNeeded}
-                        onFilteredCountChange={(filtered, total) => setEventListCounts({ filtered, total })}
+                        onFilteredCountChange={handleFilteredCountChange}
                         dateFormat={uiSettings.dateFormat}
                       />
                     )}

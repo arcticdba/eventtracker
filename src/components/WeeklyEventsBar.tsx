@@ -14,6 +14,8 @@ interface Props {
   selectedMonth: CalendarSelection | null
   onMonthSelect: (month: CalendarSelection | null) => void
   dateFormat: DateFormat
+  showThreeYears: boolean
+  onShowThreeYearsChange: (showThreeYears: boolean) => void
 }
 
 function formatLocalDate(date: Date, dateFormat: DateFormat): string {
@@ -30,7 +32,7 @@ function getEventDotColor(event: Event, submissions: Submission[]): string {
   return eventDotStyles[computeEventState(event.id, submissions)]
 }
 
-export function WeeklyEventsBar({ events, submissions, maxEventsPerMonth, selectedMonth, onMonthSelect, dateFormat }: Props) {
+export function WeeklyEventsBar({ events, submissions, maxEventsPerMonth, selectedMonth, onMonthSelect, dateFormat, showThreeYears, onShowThreeYearsChange }: Props) {
   const [hoveredCell, setHoveredCell] = useState<string | null>(null)
   const [hoveredRect, setHoveredRect] = useState<DOMRect | null>(null)
   const now = new Date()
@@ -38,14 +40,10 @@ export function WeeklyEventsBar({ events, submissions, maxEventsPerMonth, select
   const currentYear = currentISOWeek.year
   const currentWeek = currentISOWeek.week
 
-  const visibleYears = useMemo(() => {
-    const years = new Set([currentYear - 1, currentYear, currentYear + 1])
-    events.forEach(event => {
-      const year = getISOWeek(parseDateOnly(event.dateStart)).year
-      if (year > currentYear) years.add(year)
-    })
-    return [...years].sort((a, b) => a - b)
-  }, [events, currentYear])
+  const visibleYears = useMemo(
+    () => showThreeYears ? [currentYear - 1, currentYear, currentYear + 1] : [currentYear],
+    [currentYear, showThreeYears]
+  )
 
   const overlapCells = useMemo(() => {
     const cells = new Set<string>()
@@ -69,12 +67,19 @@ export function WeeklyEventsBar({ events, submissions, maxEventsPerMonth, select
 
   return (
     <div className="ui-card mb-4 flex-shrink-0 px-4 py-3">
-      <div className="flex items-center gap-2 mb-2">
+      <button
+        type="button"
+        onClick={() => onShowThreeYearsChange(!showThreeYears)}
+        aria-expanded={showThreeYears}
+        className="mb-2 flex items-center gap-2 rounded text-left hover:text-blue-700"
+        title={showThreeYears ? 'Show current year only' : 'Show previous, current, and next year'}
+      >
         <h3 className="text-sm font-medium text-gray-700">Weekly View</h3>
-        <span className="text-xs text-gray-500">{visibleYears[0]}–{visibleYears[visibleYears.length - 1]}</span>
+        <span className="text-xs text-gray-500">{showThreeYears ? `${visibleYears[0]}–${visibleYears[visibleYears.length - 1]}` : currentYear}</span>
         <span className="text-xs text-gray-400">·</span>
         <span className="text-xs text-gray-500">Week {currentWeek}</span>
-      </div>
+        <span className="text-xs text-gray-400" aria-hidden="true">{showThreeYears ? '▲' : '▼'}</span>
+      </button>
 
       <div className="overflow-x-auto">
         <div className="min-w-[560px] space-y-2">
