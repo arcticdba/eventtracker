@@ -467,14 +467,13 @@ export default function App() {
             {uiSettings.maxEventsPerYear > 0 && (() => {
               const eventsThisYear = events.filter(e => {
                 if (parseDateOnly(e.dateStart).getFullYear() !== currentYear) return false
-                const state = computeEventState(e.id, submissions)
-                return state === 'pending' || state === 'selected'
+                return computeEventState(e.id, submissions) === 'selected'
               }).length
               if (eventsThisYear > uiSettings.maxEventsPerYear) {
                 return (
                   <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 mb-4 flex-shrink-0">
                     <span className="text-sm text-red-700">
-                      Year bandwidth exceeded: {eventsThisYear} events / {uiSettings.maxEventsPerYear} max ({eventsThisYear - uiSettings.maxEventsPerYear} over limit)
+                      Year bandwidth exceeded: {eventsThisYear} accepted events / {uiSettings.maxEventsPerYear} max ({eventsThisYear - uiSettings.maxEventsPerYear} over limit)
                     </span>
                   </div>
                 )
@@ -482,7 +481,7 @@ export default function App() {
                 return (
                   <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-2 mb-4 flex-shrink-0">
                     <span className="text-sm text-amber-700">
-                      Year bandwidth at limit: {eventsThisYear} events / {uiSettings.maxEventsPerYear} max
+                      Year bandwidth at limit: {eventsThisYear} accepted events / {uiSettings.maxEventsPerYear} max
                     </span>
                   </div>
                 )

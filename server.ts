@@ -4,7 +4,7 @@ import path from 'path'
 import { readFileSync, writeFileSync, existsSync, renameSync } from 'fs'
 import { v4 as uuidv4 } from 'uuid'
 import type { Event, EventSeries, Session, Submission, UISettings } from './src/types'
-import { extractSessionizeLocation } from './server/sessionizeParser'
+import { extractSessionizeLocation, extractSessionizeName } from './server/sessionizeParser'
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -534,19 +534,7 @@ app.post('/api/import/sessionize', async (req, res) => {
       return ''
     }
 
-    // Extract event name from <h4> in ibox-title (e.g., <h4>SQLBits 2026</h4>)
-    let name = ''
-    const h4Match = html.match(/<div class="ibox-title">[^]*?<h4>([^<]+)<\/h4>/i)
-    if (h4Match) {
-      name = h4Match[1].trim()
-    } else {
-      // Fallback to title tag
-      const titleMatch = html.match(/<title>([^:]+):/i)
-      if (titleMatch) {
-        name = titleMatch[1].trim()
-      }
-    }
-
+    const name = extractSessionizeName(html)
     const { city, country } = extractSessionizeLocation(html)
 
     // Extract event start date - look for "event starts" section

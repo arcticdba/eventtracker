@@ -37,3 +37,10 @@ export function extractSessionizeLocation(html: string): SessionizeLocation {
   if (parts.length === 1) return { city: parts[0], country: '' }
   return { city: parts[0], country: parts.at(-1) ?? '' }
 }
+
+export function extractSessionizeName(html: string): string {
+  // Prefer the <h4> in the ibox-title (e.g. <h4>SQLBits 2026</h4>), else the <title> prefix.
+  const heading = html.match(/<div class="ibox-title">[^]*?<h4>([^<]+)<\/h4>/i)
+    ?? html.match(/<title>([^:]+):/i)
+  return heading ? textContent(heading[1]) : ''
+}

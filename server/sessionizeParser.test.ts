@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractSessionizeLocation } from './sessionizeParser'
+import { extractSessionizeLocation, extractSessionizeName } from './sessionizeParser'
 
 describe('Sessionize location parser', () => {
   it.each([
@@ -20,5 +20,17 @@ describe('Sessionize location parser', () => {
       .toEqual({ city: 'Zürich', country: 'Switzerland' })
     expect(extractSessionizeLocation('<div>location</div><h2><span>Rock &amp; Roll City, USA</span></h2>'))
       .toEqual({ city: 'Rock & Roll City', country: 'USA' })
+  })
+})
+
+describe('Sessionize name parser', () => {
+  it('decodes numeric entities in the event name', () => {
+    const html = '<div class="ibox-title"><h4>Data C&#233;il&#237; 2027</h4></div>'
+    expect(extractSessionizeName(html)).toBe('Data Céilí 2027')
+  })
+
+  it('falls back to the title tag and decodes it', () => {
+    expect(extractSessionizeName('<title>Data C&#xE9;il&#xED; 2027: Call for Speakers</title>'))
+      .toBe('Data Céilí 2027')
   })
 })
